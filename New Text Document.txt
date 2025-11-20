@@ -1,0 +1,75 @@
+package simple;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Test {
+    public static void main(String[] args) {
+
+        // Path to ChromeDriver
+        System.setProperty("webdriver.chrome.driver",
+                "C:\\Users\\harsh\\OneDrive\\Desktop\\selenium\\chromedriver-win64\\chromedriver.exe");
+
+  
+        WebDriver driver = new ChromeDriver();
+
+        try {
+            // Load your HTML file
+            driver.get("C:\\Users\\harsh\\OneDrive\\Desktop\\selenium\\index.html");
+
+            // Switch to alert
+            Alert alert = driver.switchTo().alert();
+
+            // Print alert text
+            System.out.println("Alert says: " + alert.getText());
+
+            // Close alert
+            alert.accept();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            driver.quit();
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+package selenium;
+
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Test {
+    public static void main(String[] args) {
+        // Set the path to the ChromeDriver executable
+        System.setProperty("webdriver.chrome.driver", 
+            "C:\\chromedriver.exe");
+
+        // Initialize WebDriver
+        WebDriver driver = new ChromeDriver();
+
+        // Navigate to the desired URL
+        driver.get("http://www.chrome.com");
+
+        // Execute JavaScript and capture the returned message
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        String message = (String) js.executeScript("return 'Hello from javascript!';");
+
+        // Print the message to the console
+        System.out.println(message);
+
+        // Close the browser
+        driver.quit();
+    }
+}
